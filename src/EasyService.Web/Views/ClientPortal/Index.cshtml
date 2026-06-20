@@ -1,0 +1,50 @@
+@model IEnumerable<EasyService.Web.Models.RepairOrder>
+@{
+    ViewData["Title"] = "Мои заказы";
+}
+
+<h2 class="mb-4">Мои заказы</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">У вас пока нет заказов.</div>
+}
+
+@foreach (var order in Model)
+{
+    <div class="card mb-3 shadow-sm">
+        <div class="card-header d-flex justify-content-between">
+            <span class="fw-bold">@order.OrderNumber</span>
+            <span class="badge bg-secondary">@order.Status</span>
+        </div>
+        <div class="card-body">
+            <p class="mb-1">@order.Description</p>
+            @if (order.PlannedCompletionDate.HasValue)
+            {
+                <small class="text-muted">Плановая дата: @order.PlannedCompletionDate.Value.ToLocalTime().ToString("dd.MM.yyyy")</small>
+            }
+
+            <!-- Прогресс этапов -->
+            @{
+                var total = order.Stages.Count;
+                var done = order.Stages.Count(s => s.IsCompleted);
+                var pct = total > 0 ? (int)((double)done / total * 100) : 0;
+            }
+            @if (total > 0)
+            {
+                <div class="mt-2">
+                    <div class="d-flex justify-content-between small">
+                        <span>Прогресс</span>
+                        <span>@done / @total этапов</span>
+                    </div>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar bg-success" style="width: @pct%"></div>
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="card-footer">
+            <a asp-action="Order" asp-route-id="@order.Id" class="btn btn-sm btn-outline-primary">Подробнее</a>
+        </div>
+    </div>
+}

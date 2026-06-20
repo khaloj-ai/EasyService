@@ -1,0 +1,27 @@
+## .NET / ASP.NET Core
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.userprefs
+
+## Migrations (сгенерируй сам командой add-migration)
+**/Migrations/
+
+## Secrets — не коммитить строки подключения с паролями
+appsettings.Production.json
+secrets.json
+
+## OS
+.DS_Store
+Thumbs.db
+
+## Rider / VS Code
+.idea/
+.vscode/
+*.DotSettings.user
+
+## Build output
+publish/
+*.nupkg

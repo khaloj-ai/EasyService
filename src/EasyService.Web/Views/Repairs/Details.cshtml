@@ -1,0 +1,103 @@
+@model EasyService.Web.Models.RepairOrder
+@{
+    ViewData["Title"] = $"Заказ {Model.OrderNumber}";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>@Model.OrderNumber</h2>
+    <span class="badge fs-6 bg-secondary">@Model.Status</span>
+</div>
+
+<div class="row g-4">
+    <!-- Детали заказа -->
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-5">Клиент</dt>
+                    <dd class="col-7">@Model.Client.FullName</dd>
+                    <dt class="col-5">Объект</dt>
+                    <dd class="col-7">@Model.ObjectInfo</dd>
+                    <dt class="col-5">Исполнитель</dt>
+                    <dd class="col-7">@(Model.AssignedUser?.FullName ?? "—")</dd>
+                    <dt class="col-5">Создан</dt>
+                    <dd class="col-7">@Model.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</dd>
+                    <dt class="col-5">План. дата</dt>
+                    <dd class="col-7">@Model.PlannedCompletionDate?.ToLocalTime().ToString("dd.MM.yyyy")</dd>
+                    <dt class="col-5">Стоим. оц.</dt>
+                    <dd class="col-7">@Model.EstimatedCost?.ToString("N2") ₽</dd>
+                    <dt class="col-5">Стоим. факт.</dt>
+                    <dd class="col-7">@Model.ActualCost?.ToString("N2") ₽</dd>
+                </dl>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mt-3">
+            <div class="card-header">Изменить статус</div>
+            <div class="card-body d-flex flex-wrap gap-2">
+                @foreach (var s in Enum.GetValues<EasyService.Web.Models.RepairOrderStatus>())
+                {
+                    <form asp-action="ChangeStatus" method="post">
+                        <input type="hidden" name="id" value="@Model.Id" />
+                        <input type="hidden" name="status" value="@s" />
+                        <button type="submit" class="btn btn-sm btn-outline-secondary"
+                                @(Model.Status == s ? "disabled" : "")>@s</button>
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Этапы -->
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>Этапы выполнения</span>
+            </div>
+            <ul class="list-group list-group-flush">
+                @if (!Model.Stages.Any())
+                {
+                    <li class="list-group-item text-muted">Этапы не добавлены</li>
+                }
+                @foreach (var stage in Model.Stages)
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-start">
+                        <div>
+                            <div class="@(stage.IsCompleted ? "text-decoration-line-through text-muted" : "")">
+                                <strong>@stage.SortOrder. @stage.Title</strong>
+                            </div>
+                            @if (!string.IsNullOrEmpty(stage.Notes))
+                            {
+                                <small class="text-muted">@stage.Notes</small>
+                            }
+                        </div>
+                        @if (!stage.IsCompleted)
+                        {
+                            <form asp-action="CompleteStage" method="post">
+                                <input type="hidden" name="stageId" value="@stage.Id" />
+                                <button type="submit" class="btn btn-sm btn-success">✓</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <small class="text-success">@stage.CompletedAt?.ToLocalTime().ToString("dd.MM HH:mm")</small>
+                        }
+                    </li>
+                }
+            </ul>
+            <div class="card-footer">
+                <form asp-action="AddStage" method="post" class="row g-2">
+                    <input type="hidden" name="repairOrderId" value="@Model.Id" />
+                    <div class="col">
+                        <input name="title" class="form-control form-control-sm" placeholder="Название этапа" required />
+                    </div>
+                    <div class="col-auto">
+                        <button type="submit" class="btn btn-sm btn-primary">Добавить</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<p class="mt-3"><a asp-action="Index">← К списку заказов</a></p>

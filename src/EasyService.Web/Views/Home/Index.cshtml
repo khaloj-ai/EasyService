@@ -1,0 +1,36 @@
+@{
+    ViewData["Title"] = "Главная";
+}
+
+<div class="py-5 text-center">
+    <h1 class="display-5 fw-bold">EasyService</h1>
+    <p class="lead">Портал управления ремонтными работами для компаний и заказчиков</p>
+    <a asp-controller="Account" asp-action="Login" class="btn btn-primary btn-lg mt-3">Войти в систему</a>
+</div>
+
+<div class="row mt-4 g-4">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Для компаний</h5>
+                <p class="card-text">Ведите базу заказов, управляйте этапами ремонта, отслеживайте аналитику.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Для заказчиков</h5>
+                <p class="card-text">Следите за статусом работ в личном кабинете в режиме реального времени.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Аналитика</h5>
+                <p class="card-text">Статистика по заказам, срокам, стоимости и загрузке сотрудников.</p>
+            </div>
+        </div>
+    </div>
+</div>

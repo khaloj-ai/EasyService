@@ -1,0 +1,69 @@
+@model IEnumerable<EasyService.Web.Models.RepairOrder>
+@{
+    ViewData["Title"] = "Дашборд";
+}
+
+<h2 class="mb-4">Дашборд</h2>
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-lg-3">
+        <div class="card text-bg-secondary">
+            <div class="card-body">
+                <div class="fs-2 fw-bold">@ViewBag.Total</div>
+                <div>Всего заказов</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card text-bg-primary">
+            <div class="card-body">
+                <div class="fs-2 fw-bold">@ViewBag.New</div>
+                <div>Новых</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card text-bg-warning">
+            <div class="card-body">
+                <div class="fs-2 fw-bold">@ViewBag.InProgress</div>
+                <div>В работе</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card text-bg-success">
+            <div class="card-body">
+                <div class="fs-2 fw-bold">@ViewBag.Completed</div>
+                <div>Завершено</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h5>Последние заказы</h5>
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead class="table-light">
+            <tr>
+                <th>№</th>
+                <th>Клиент</th>
+                <th>Описание</th>
+                <th>Статус</th>
+                <th>Создан</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var o in Model)
+            {
+                <tr>
+                    <td><a asp-controller="Repairs" asp-action="Details" asp-route-id="@o.Id">@o.OrderNumber</a></td>
+                    <td>@o.Client.FullName</td>
+                    <td>@o.Description</td>
+                    <td><span class="badge bg-secondary">@o.Status</span></td>
+                    <td>@o.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<a asp-controller="Repairs" asp-action="Index" class="btn btn-outline-primary btn-sm">Все заказы →</a>
